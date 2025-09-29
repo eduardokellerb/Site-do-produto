@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sistema de Registro de Presença</title>
+  <style>
+    /* Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Arial', sans-serif;
+    }
+
+    body {
+      line-height: 1.6;
+      background: linear-gradient(180deg, #0A1F44, #1B2A49);
+      color: #f1f1f1;
+    }
+
+    header {
+      background: #1E3A8A;
+      color: white;
+      padding: 15px 30px;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    }
+
+    header nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    header nav a {
+      color: white;
+      text-decoration: none;
+      margin: 5px 10px;
+      font-weight: bold;
+      transition: color 0.3s;
+    }
+
+    header nav a:hover {
+      color: #9EC1E6;
+    }
+
+    /* Ajuste para âncoras com header sticky */
+    section {
+      scroll-margin-top: 80px; /* Compensa altura do header */
+    }
+
+    /* Seções centrais em cartão branco */
+    .card-container {
+      background: #fff;
+      color: #333;
+      border-radius: 20px;
+      padding: 40px 30px;
+      margin: 50px auto;
+      max-width: 1000px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.3);
+      transition: transform 0.3s;
+    }
+
+    .card-container:hover {
+      transform: translateY(-5px);
+    }
+
+    .card-container h2 {
+      text-align: center;
+      margin-bottom: 35px;
+      color: #1E3A8A;
+      font-size: 2em;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr); /* 4 cards por linha em telas grandes */
+      gap: 25px;
+    }
+
+    .card {
+      background: #fff;
+      color: #333;
+      padding: 25px 20px;
+      border-radius: 15px;
+      text-align: center;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 35px rgba(0,0,0,0.35);
+    }
+
+    .card h3 {
+      margin-bottom: 12px;
+      color: #1E3A8A;
+    }
+
+    .hero {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: center;
+      gap: 40px;
+      flex-wrap: wrap;
+      text-align: left;
+    }
+
+    .hero-text {
+      max-width: 500px;
+    }
+
+    .hero-text h1 {
+      font-size: 2em;
+      line-height: 1.4;  
+      margin-bottom: 15px;
+      color: #1E3A8A;
+      text-align: justify;
+    }
+
+    .hero-text p {
+      font-size: 1.2em;
+      margin-bottom: 25px;
+    }
+
+    .hero-text button {
+      background: #1E3A8A;
+      color: white;
+      border: none;
+      padding: 12px 30px;
+      font-size: 1.1em;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.3s, transform 0.2s;
+    }
+
+    .hero-text button:hover {
+      background: #153373;
+      transform: scale(1.05);
+    }
+
+    .hero-image img {
+      max-width: 400px;
+      width: 100%;
+      height: auto;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      max-width: 500px;
+      margin: auto;
+    }
+
+    form label {
+      margin-bottom: 5px;
+      font-weight: bold;
+    }
+
+    form input, form textarea {
+      margin-bottom: 15px;
+      padding: 14px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 1em;
+    }
+
+    form button {
+      background: #1E3A8A;
+      color: white;
+      border: none;
+      padding: 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1em;
+      transition: background 0.3s, transform 0.2s;
+    }
+
+    form button:hover {
+      background: #153373;
+      transform: scale(1.05);
+    }
+
+    footer {
+      background: #0A1F44;
+      color: #f1f1f1;
+      text-align: center;
+      padding: 25px;
+      margin-top: 40px;
+    }
+
+    /* Responsividade dos grids */
+    @media (max-width: 992px) {
+      .hero {
+        flex-direction: column;
+        text-align: center;
+      }
+      .hero-text h1 {
+        font-size: 1.8em;
+        text-align: center;
+      }
+      .hero-image img {
+        max-width: 300px;
+      }
+      .grid {
+        grid-template-columns: repeat(2, 1fr); /* 2 cards por linha em telas médias */
+      }
+    }
+
+    @media (max-width: 576px) {
+      .hero-text h1 {
+        font-size: 1.6em;
+        text-align: center;
+      }
+      .hero-text p {
+        font-size: 1em;
+      }
+      .grid {
+        grid-template-columns: 1fr; /* 1 card por linha em telas pequenas */
+        gap: 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav>
+      <div class="logo"><strong>Presença Fácil</strong></div>
+      <div>
+        <a href="#produto">O Produto</a>
+        <a href="#funcionalidades">Funcionalidades</a>
+        <a href="#vantagens">Vantagens</a>
+        <a href="#sobre">Sobre Nós</a>
+        <a href="#contato">Contato</a>
+      </div>
+    </nav>
+  </header>
+
+  <section class="card-container hero">
+    <div class="hero-text">
+      <h1>Presença fácil: autonomia para quem participa, controle para quem organiza.</h1>
+      <p>Modernize os seus eventos através do registro rápido de presença via QR Code e obtenha relatórios simplificados automáticos.</p>
+      <button onclick="document.getElementById('contato').scrollIntoView({behavior:'smooth'})">
+        Quero saber mais &rarr;
+      </button>
+    </div>
+    <div class="hero-image">
+      <img src="Ilustração.png" alt="Ilustração do Produto">
+    </div>
+  </section>
+
+  <section id="produto" class="card-container">
+    <h2>O Produto</h2>
+    <p style="text-align: justify;">
+      O Sistema Presença Fácil é uma solução completa para otimizar o gerenciamento de eventos. 
+      Com um QR Code exclusivo para cada evento, os participantes podem registrar sua presença de forma rápida e autônoma, 
+      evitando filas e dispensando a necessidade de pessoal para registros manuais, além de reduzir o uso de material. 
+      Ao final, o sistema gera relatórios digitais automáticos, tornando o gerenciamento do evento mais simples, ágil e eficiente.
+    </p>
+  </section>
+
+  <section id="funcionalidades" class="card-container">
+    <h2>Funcionalidades</h2>
+    <div class="grid">
+      <div class="card"><h3>QR Code</h3><p>Registro rápido em segundos.</p></div>
+      <div class="card"><h3>Relatórios</h3><p>Dados organizados em relatórios digitais claros.</p></div>
+      <div class="card"><h3>Gestão Online</h3><p>Tudo gerenciado de forma online.</p></div>
+      <div class="card"><h3>Segurança</h3><p>Proteção das informações dos participantes.</p></div>
+    </div>
+  </section>
+
+  <section id="vantagens" class="card-container">
+    <h2>Vantagens</h2>
+    <div class="grid">
+      <div class="card"><h3>Modernização</h3><p>Gestão do evento mais moderna.</p></div>
+      <div class="card"><h3>Praticidade</h3><p>Facilidade para organizadores e público.</p></div>
+      <div class="card"><h3>Economia</h3><p>Redução de custos com papel e pessoal.</p></div>
+      <div class="card"><h3>Agilidade</h3><p>Relatórios digitais rápidos, sem esforço manual.</p></div>
+    </div>
+  </section>
+
+  <section id="sobre" class="card-container">
+    <h2>Sobre Nós</h2>
+    <p style="text-align: justify;">
+      Somos uma equipe dedicada a criar soluções tecnológicas para simplificar o gerenciamento de eventos.
+      Nosso objetivo é unir inovação, praticidade e eficiência no registro e controle de presença.
+    </p>
+  </section>
+
+  <section id="contato" class="card-container">
+    <h2>Entre em Contato</h2>
+    <form onsubmit="enviarFormulario(event)">
+      <label for="nome">Nome</label>
+      <input type="text" id="nome" name="nome" placeholder="Seu nome" required>
+
+      <label for="email">E-mail</label>
+      <input type="email" id="email" name="email" placeholder="Seu e-mail" required>
+
+      <label for="mensagem">Mensagem</label>
+      <textarea id="mensagem" name="mensagem" rows="5" placeholder="Sua mensagem" required></textarea>
+
+      <button type="submit">Enviar</button>
+    </form>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 Presença Fácil - Todos os direitos reservados.</p>
+  </footer>
+
+  <script>
+    function enviarFormulario(event) {
+      event.preventDefault();
+      alert("Mensagem enviada com sucesso! (simulação)");
+      document.querySelector("form").reset();
+    }
+  </script>
+
+</body>
+</html>
+
